@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://cj0wkulwc1rji"]
+
+[ext_resource type="Script" uid="uid://cffg0307btqn7" path="res://circuits/input/input.gd" id="1_7jgu4"]
+[ext_resource type="Texture2D" uid="uid://ch78icxmju0lm" path="res://circuits/input/Neutral.png" id="2_1fsxk"]
+[ext_resource type="PackedScene" uid="uid://p23i6ihxlyte" path="res://circuits/wire_connector/wire_connector.tscn" id="3_1fsxk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0j31x"]
+radius = 27.4591
+
+[node name="Input" type="Node2D"]
+script = ExtResource("1_7jgu4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1fsxk")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(-23, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_0j31x")
+
+[node name="WireConnector" parent="." instance=ExtResource("3_1fsxk")]
+position = Vector2(42, -4)
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
